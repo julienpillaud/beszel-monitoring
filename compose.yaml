@@ -5,8 +5,6 @@ services:
     restart: unless-stopped
     environment:
       APP_URL: https://${HOST}
-    ports:
-      - "8090:8090"
     networks:
       - proxy
     volumes:
@@ -32,8 +30,8 @@ services:
     environment:
       LISTEN: /beszel_socket/beszel.sock
       HUB_URL: https://${HOST}
-      TOKEN: a184a282-f99e-4c99-b067-9a9f98902197
-      KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBC/nm2p2foCCG2wHsXfakpX7/Br6gU6zwBh3Rv3zTse
+      TOKEN: ${TOKEN}
+      KEY: ${KEY}
 
 networks:
   proxy:
